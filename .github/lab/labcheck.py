@@ -329,6 +329,20 @@ def compose_cli() -> list[str] | None:
     return None
 
 
+PATH_VAR_RE = re.compile(r"""^\s*-\s*["']?\$\{([A-Za-z_][A-Za-z0-9_]*)[^}]*\}[^:\s"']*:""", re.M)
+
+
+def placeholder_env(text: str) -> dict[str, str]:
+    """Dummy values for ${VAR}s so `compose config` can run without the real .env.
+
+    Variables used as the source of a volume entry get an absolute path; a bare word
+    there would be read as an (undefined) named volume.
+    """
+    path_vars = set(PATH_VAR_RE.findall(text))
+    return {var: ("/tmp/placeholder" if var in path_vars else "placeholder")
+            for var in set(VAR_RE.findall(text))}
+
+
 def check_compose_config(root: Path, rel: str, ci: bool) -> list[Finding]:
     cli = compose_cli()
     if not cli:
@@ -336,8 +350,8 @@ def check_compose_config(root: Path, rel: str, ci: bool) -> list[Finding]:
     path = root / rel
     text = path.read_text(encoding="utf-8", errors="replace")
     env = dict(os.environ)
-    for var in set(VAR_RE.findall(text)):
-        env.setdefault(var, "placeholder")
+    for var, value in placeholder_env(text).items():
+        env.setdefault(var, value)
     created: list[Path] = []
     try:
         doc = load_yaml(text) or {}
