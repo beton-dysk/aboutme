@@ -6,3 +6,9 @@ __pycache__/
 dist/
 build/
 content/
+
+# lab tooling
+.claude/worktrees/
+.claude/settings.local.json
+.lab/
+graphify-out/
