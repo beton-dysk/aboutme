@@ -1,5 +1,3 @@
-version: "3.8"
-
 networks:
   infra_network:
     external: true
@@ -25,9 +23,10 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.${APP_NAME}.rule=Host(`${APP_NAME}.${DOMAIN}`) || Host(`${APP_NAME}.${TAIL_ID}.ts.net`)"
+      - "traefik.http.routers.${APP_NAME}.entrypoints=web"
+      - "traefik.http.routers.${APP_NAME}.middlewares=${APP_NAME}-proto"
       - "traefik.http.services.${APP_NAME}.loadbalancer.server.port=2368"
       - "traefik.http.middlewares.${APP_NAME}-proto.headers.customrequestheaders.X-Forwarded-Proto=https"
-      - "traefik.http.routers.${APP_NAME}.middlewares=aboutme-proto"
       - "tsdproxy.enable=true"
       - "tsdproxy.name=${APP_NAME}"
       - "tsdproxy.target=traefik"
