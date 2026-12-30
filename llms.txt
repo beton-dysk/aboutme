@@ -1,6 +1,6 @@
 # Oskar Siemieniuk
 
-> Software engineer with 2 years at Nokia working in Python and C++. Built and deployed generative AI applications, and ran Master's thesis experiments on Google Cloud (GKE, Compute Engine).
+> Software engineer with 2 years at Nokia working in Python and C++. Builds data pipelines and LLM applications, from ingestion and retrieval to deployment. Hands-on with Docker, Kubernetes and Google Cloud.
 
 This file is a plain-text version of my CV for people and AI assistants.
 
@@ -14,7 +14,7 @@ This file is a plain-text version of my CV for people and AI assistants.
 - **Languages:** Polish (native), English (C1)
 
 ## Experience
-- **Software Engineer (Contract Work), Nokia Solutions and Networks, 09.2024 – 08.2026:** Developed Python and C++ software that generates and validates base station (BTS) configurations. Refactored a large codebase with Bash automation, introduced Ruff linting rules to legacy Python code, and delivered changes through Gerrit code review and Jenkins CI.
+- **Software Engineer (Contract Work), Nokia Solutions and Networks, 09.2024 – 08.2026:** Developed Python and C++ software that generates and validates base station (BTS) startup configurations. Refactored legacy code across hundreds of files with Bash scripts and wrote tests to keep it reliable. Introduced Ruff linting to a legacy Python codebase. Delivered changes in a cross-functional Scrum team through Gerrit code review and Jenkins CI.
 - **R&D Software Engineer (Contract Work), Wrocław University of Science and Technology, 07.2023 – 10.2023:** Processed raw video and telemetry data in Python and OpenCV for a project with Aidar Industry. Prepared initial computer vision and machine learning models, and validated B-Spline trajectory comparisons on physical HoloLens devices.
 
 ## Education
@@ -22,16 +22,16 @@ This file is a plain-text version of my CV for people and AI assistants.
 - **B.Eng. in IT Automation Systems**, Wrocław University of Science and Technology, 2021 – 2025. Thesis: Real-Time Camera Location and Interaction for Augmented Reality.
 
 ## Skills
-- **Programming:** Python (FastAPI, pandas), SQL (PostgreSQL, TimescaleDB), C++, Bash
-- **Generative AI:** LLM agents, tool calling, RAG, embeddings, Pinecone, structured output, MCP
-- **Cloud and DevOps:** Google Cloud (GKE, Compute Engine), Kubernetes, Docker, GitHub Actions, Jenkins
-- **Monitoring and testing:** Prometheus, Grafana, k6, pytest, Ruff, Git, Gerrit
+- **Languages:** Python, SQL, C++, Bash
+- **Data:** PostgreSQL, TimescaleDB, pandas, Protocol Buffers, REST APIs (FastAPI)
+- **AI:** LLM tool calling, RAG, embeddings, Pinecone, coding agents, MCP, OpenCV
+- **Cloud and DevOps:** Google Cloud (GKE, Compute Engine), Kubernetes, Docker, GitHub Actions, Grafana
 
 ## Projects
-- **Math Tutor with LLM Grading** (https://github.com/beton-dysk/matma): Web app that grades photos of handwritten solutions with a vision LLM. Model replies must match a strict JSON schema, scores are recomputed in code, and the tutor can override every grade.
-- **Autoscaling Study on Google Kubernetes Engine, Master's thesis** (https://github.com/OSABOSA/magisterka): Load-tested CPU, memory and request-rate autoscaling. CPU-based scaling cut errors of the CPU-bound service from 37.7% to 0.04%.
-- **Car Review AI Search, team of three** (https://github.com/OSABOSA/strike-team-2-app): Semantic search over car reviews with Pinecone, an OpenAI model that uses tool calling, and a Streamlit GUI.
-- **Coding Agent Platform on a Self-Hosted GitOps Server:** CLI that runs coding agents in isolated Git worktrees, with CI and risk checks before each merge. Services run in Docker behind Traefik, Cloudflare Tunnel and Tailscale.
+- **Real-Time Transit Data Pipeline, university project:** Services that ingest live transit feeds of four Polish metro areas every 30 seconds into time-partitioned storage, with SQL punctuality metrics served by an API and a dashboard (Go, SQL, TimescaleDB, Docker).
+- **Car Review AI Search, team of three** (https://github.com/OSABOSA/strike-team-2-app): Semantic search in which the language model queries a vector database through tool calling (Python, Pinecone, OpenAI API, Streamlit).
+- **Self-Hosted GitOps Server and Coding Agents:** Private server where every change goes through a pull request, CI checks and automatic deployment. Coding agents work in isolated Git worktrees and open pull requests.
+- **Websites for Two Construction Companies** (https://floor4you.pl, https://brutech.pl): Live company websites with contact forms and automated deployment.
 
 ## Courses
 - Google Cloud Fundamentals: Core Infrastructure
